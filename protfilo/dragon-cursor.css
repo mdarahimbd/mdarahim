@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Interactive Dragon Cursor — Overlay & Theme Variables
+   Non-invasive layer: never blocks clicks or introduces scrollbars.
+   ========================================================================== */
+
+.dragon-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2147483640;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.dragon-cursor-canvas.is-active {
+  opacity: 1;
+}
+
+/* Optional: only applied if hideNativeCursor: true is passed in config */
+html.dragon-cursor-hide-native,
+html.dragon-cursor-hide-native * {
+  cursor: none !important;
+}
+
+/* Respect accessibility preferences & touch-only devices */
+@media (prefers-reduced-motion: reduce) {
+  .dragon-cursor-canvas {
+    display: none !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dragon-cursor-canvas {
+    display: none !important;
+  }
+}
